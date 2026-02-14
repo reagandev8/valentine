@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Cutie 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Quicksand', sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#2f0a50,#0d3374,#610b8f);
+overflow:hidden;
+}
+
+/* Envelope Container */
+.envelope-container{
+text-align:center;
+cursor:pointer;
+transition:0.5s;
+}
+
+.envelope{
+font-size:80px;
+background-color: #6010e1;
+border-top-left-radius: 30px;
+border-bottom-right-radius: 30px;
+border-top-right-radius: 3px;
+border-bottom-left-radius: 3px;
+animation:bounce 2s infinite;
+}
+
+.open-text{
+color:#ff69b4;
+font-weight:bold;
+margin-top:10px;
+}
+
+/* Card (hidden first) */
+.card{
+display:none;
+width:350px;
+background:rgb(95, 9, 103);
+padding:20px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(255,182,193,0.5);
+animation:fadeIn 1.5s ease forwards;
+}
+
+/* Teddy */
+.teddy{
+font-size:50px;
+animation:bounce 2s infinite;
+}
+
+/* Slideshow */
+.slideshow{
+width:150px;
+height:150px;
+margin:10px auto;
+}
+
+.slideshow img{
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+border:4px solid pink;
+box-shadow:0 0 15px pink;
+}
+
+/* Letter */
+.letter{
+margin-top:10px;
+background:#310f6c;
+padding:15px;
+border-radius:15px;
+color:#0ed407;
+font-style: italic;
+font-weight: bold;
+}
+
+/* Floating hearts */
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:40px;
+animation:float 6s linear infinite;
+}
+
+/* Petals */
+.petal{
+position:absolute;
+top:-20px;
+font-size:40px;
+animation:fall linear infinite;
+}
+
+.footer {
+    color: grey;
+    font-size: 10px;
+}
+
+/* Animations */
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+@keyframes float{
+0%{transform:translateY(0); opacity:1;}
+100%{transform:translateY(-100vh); opacity:0;}
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(100vh);}
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.8);}
+to{opacity:1; transform:scale(1);}
+}
+
+</style>
+</head>
+<body>
+
+<!-- Envelope First Screen -->
+<div class="envelope-container" id="envelopeBox" onclick="openEnvelope()">
+<div class="envelope">💌</div>
+<div class="open-text">Click to Open Your Letter  from <span style="
+color:#0ed407;
+font-style: italic;">...REAGAN...</span></div>
+</div>
+
+<!-- Hidden Card -->
+<div class="card" id="card">
+
+<div class="teddy">❤️❤️❤️</div>
+
+<h2 style="color:#ff6fa5;">Happy Valentine's Day SERENA 💕</h2>
+
+<div class="slideshow">
+<img id="slide" src="photo1.jpg">
+</div>
+
+<div class="letter">
+You are my cutest person ever🥰<br>
+You make my heart so happy every day✨<br>
+I love you more than words can say 💖🌸 <br><br>
+
+<span class="footer">From: 💥reagan💥</span>
+</div>
+
+</div>
+
+<audio id="song" loop>
+<source src="Rayvanny-Valentine(256k).mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* Open Envelope */
+function openEnvelope(){
+document.getElementById("envelopeBox").style.display="none";
+document.getElementById("card").style.display="block";
+document.getElementById("song").play();
+hearts();
+petals();
+}
+
+/* Slideshow */
+let photos=["serena1.jpeg","serena2.jpeg","serena3.jpeg"];
+let index=0;
+
+setInterval(()=>{
+index=(index+1)%photos.length;
+document.getElementById("slide").src=photos[index];
+},3000);
+
+/* Floating hearts */
+function hearts(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},300);
+}
+
+/* Falling petals */
+function petals(){
+setInterval(()=>{
+let petal=document.createElement("div");
+petal.className="petal";
+petal.innerHTML="🌹";
+petal.style.left=Math.random()*100+"vw";
+petal.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(petal);
+setTimeout(()=>petal.remove(),6000);
+},500);
+}
+
+</script>
+
+</body>
+</html>
